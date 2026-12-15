@@ -1,0 +1,53 @@
+﻿@model ProductModel
+
+@await Html.PartialAsync("_JValidation")
+@await Html.PartialAsync("_Ckeditor5")
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="pt-3"></div>
+        <form asp-controller="admin" asp-action="CreateProduct" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group row">
+                <label asp-for="Name" class="col-md-2 col-form-label">Name</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Name">
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Url" class="col-md-2 col-form-label">Url</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Url">
+                    <span asp-validation-for="Url" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Price" class="col-md-2 col-form-label">Price</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Price">
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Description" class="col-md-2 col-form-label">Description</label>
+                <div class="col-md-10">
+                    <textarea id="editor" class="form-control" asp-for="Description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="ImageUrl" class="col-md-2 col-form-label">ImageUrl</label>
+                <div class="col-md-10">
+                    <input type="hidden" asp-for="ImageUrl">
+                    <input type="file" name="file" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary">Create Product</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+screensizes.app
+
+1 iPhone X
+2 iPhone 13 Pro
+3 iPhone 13 pro Max
+4 iPhone 14
+5 iPhone 14 Pro
+6 iPhone 14 Pro Max
+7 iPhone 15
+8 iPhone 15 Pro
+9 iPhone 15 Pro Max
+10 iPhone 14 Plus
+11 iPhone 15 Plus
+
+12 Apple Watch Ultra 2
+13 Apple Watch Series 9 (41mm)
+14 Apple Watch Series 8 (41mm)
+15 Apple Watch SE 2 (40mm)
+16 Apple Watch Series 7 (41mm)
+
+17 iPad Pro 12.9 (6th Gen)
+18 iPad (10th Gen)
+19 iPad Air (5th Gen)
+20 iPad mini (6th Gen)
+
+21 iPhone XS
+22 iPhone 11
+
+new Product {ProductId=1, Name="iPhone X", Price=1500, Description="first ever iphone without touch id", ImageUrl="1.jpg", IsApproved=true, CategoryId=1 },
+new Product {ProductId=2, Name="iPhone 13 Pro", Price=3100, Description="samller notch pro iphone with promotion for the first time", ImageUrl="2.jpg", IsApproved = true, CategoryId=1 },
+new Product {ProductId=3, Name="iPhone 13 Pro Max", Price=3200, Description="samller notch pro iphone with promotion for the first time", ImageUrl="3.jpg", IsApproved = true, CategoryId=1 },
+new Product {ProductId=4, Name="iPhone 14", Price=2200, Description="normal iphone with samller notch", ImageUrl="4.jpg", IsApproved = true, CategoryId=1 },
+new Product {ProductId=5, Name="iPhone 14 Pro", Price=3300, Description="first ever iphone without the notch", ImageUrl="5.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=6, Name="iPhone 14 Pro Max", Price=3400, Description="first ever iphone without the notch", ImageUrl="6.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=7, Name="iPhone 15", Price=2550, Description="first ever iphone with type-c", ImageUrl="7.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=8, Name="iPhone 15 Pro", Price=3600, Description="first ever iphone with type-c", ImageUrl="8.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=9, Name="iPhone 15 Pro Max", Price=3700, Description="first ever iphone with type-c", ImageUrl="9.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=10, Name="iPhone 14 Plus", Price=2680, Description="first ever normal iphone with bigger screen", ImageUrl="10.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=11, Name="iPhone 15 Plus", Price=2700, Description="first ever iphone with type-c", ImageUrl="11.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=12, Name="Apple Watch Ultra 2", Price=3100, Description="first ever iphone with type-c", ImageUrl="12.jpg", IsApproved = true , CategoryId = 2},
+new Product {ProductId=13, Name="Apple Watch Series 9 (41mm)", Price=2700, Description="first ever iphone with type-c", ImageUrl="13.jpg", IsApproved = true , CategoryId = 2},
+new Product {ProductId=14, Name="Apple Watch Series 8 (41mm)", Price=2600, Description="first ever iphone with type-c", ImageUrl="14.jpg", IsApproved = true , CategoryId = 2},
+new Product {ProductId=15, Name="Apple Watch SE 2 (40mm)", Price=2200, Description="first ever iphone with type-c", ImageUrl="15.jpg", IsApproved = true , CategoryId = 2},
+new Product {ProductId=16, Name="Apple Watch Series 7 (41mm)", Price=2300, Description="first ever iphone with type-c", ImageUrl="16.jpg", IsApproved = true , CategoryId = 2},
+new Product {ProductId=17, Name="iPad Pro 12.9 (6th Gen)", Price=3100, Description="ipad with apple chip", ImageUrl="17.jpg", IsApproved = true , CategoryId = 3},
+new Product {ProductId=18, Name="iPad (10th Gen)", Price=3000, Description="ipad with type-c", ImageUrl="18.jpg", IsApproved = true , CategoryId = 3},
+new Product {ProductId=19, Name="iPad Air (5th Gen)", Price=2600, Description="good ipad air", ImageUrl="19.jpg", IsApproved = true , CategoryId = 3},
+new Product {ProductId=20, Name="iPad mini (6th Gen)", Price=2400, Description="ipad mini sized love", ImageUrl="20.jpg", IsApproved = true , CategoryId = 3},
+new Product {ProductId=21, Name="iPhone XS", Price=2200, Description="more better than iphone x", ImageUrl="21.jpg", IsApproved = true , CategoryId = 1},
+new Product {ProductId=22, Name="iPhone 11", Price=2500, Description="the most popular iphone ever", ImageUrl="22.jpg", IsApproved = true , CategoryId = 1},

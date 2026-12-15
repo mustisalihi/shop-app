@@ -1,0 +1,66 @@
+﻿@model ManageModel
+@await Html.PartialAsync("_JValidation")
+
+<div class="pt-3"></div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fa-solid fa-id-card me-2"></i>Profile</h5>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Account" asp-action="UpdateProfile" method="post">
+                    <div asp-validation-for="Profile" class="text-danger"></div>
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input class="form-control" value="@Model.Profile.Username" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" value="@Model.Profile.Email" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Profile.FirstName" class="form-label">First Name</label>
+                        <input class="form-control" asp-for="Profile.FirstName">
+                        <span asp-validation-for="Profile.FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Profile.LastName" class="form-label">Last Name</label>
+                        <input class="form-control" asp-for="Profile.LastName">
+                        <span asp-validation-for="Profile.LastName" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fa-solid fa-key me-2"></i>Change Password</h5>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Account" asp-action="ChangePassword" method="post">
+                    <div asp-validation-for="Password" class="text-danger"></div>
+                    <div class="form-group">
+                        <label asp-for="Password.CurrentPassword" class="form-label">Current Password</label>
+                        <input class="form-control" asp-for="Password.CurrentPassword">
+                        <span asp-validation-for="Password.CurrentPassword" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Password.NewPassword" class="form-label">New Password</label>
+                        <input class="form-control" asp-for="Password.NewPassword">
+                        <span asp-validation-for="Password.NewPassword" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Password.ConfirmPassword" class="form-label">Confirm New Password</label>
+                        <input class="form-control" asp-for="Password.ConfirmPassword">
+                        <span asp-validation-for="Password.ConfirmPassword" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">Change Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

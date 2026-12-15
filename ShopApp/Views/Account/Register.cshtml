@@ -1,0 +1,58 @@
+﻿@model RegisterModel
+@await Html.PartialAsync("_JValidation")
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="pt-3"></div>
+        <form asp-controller="account" asp-action="Register" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group row">
+                <label asp-for="FirstName" class="col-md-2 col-form-label">FirstName</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="FirstName">
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="LastName" class="col-md-2 col-form-label">LastName</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="LastName">
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Username" class="col-md-2 col-form-label">Username</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Username">
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Email" class="col-md-2 col-form-label">Email</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Email">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Password" class="col-md-2 col-form-label">Password</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Password">
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="RePassword" class="col-md-2 col-form-label">RePassword</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="RePassword">
+                    <span asp-validation-for="RePassword" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

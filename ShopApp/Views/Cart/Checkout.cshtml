@@ -1,0 +1,111 @@
+﻿@model OrderModel
+
+<div class="pt-3"></div>
+<div class="row">
+    <div class="col-md-8">
+        <h4 class="mb-3">Order Details</h4>
+        <hr />
+        <form method="POST" asp-controller="Cart" asp-action="Checkout">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="@Model.Firstname"></label>
+                    <input asp-for="@Model.Firstname" class="form-control">
+                    <span asp-validation-for="Firstname" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="@Model.Lastname"></label>
+                    <input asp-for="@Model.Lastname" class="form-control">
+                    <span asp-validation-for="Lastname" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="@Model.Address"></label>
+                <textarea asp-for="@Model.Address" class="form-control"></textarea>
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="@Model.City"></label>
+                    <input asp-for="@Model.City" class="form-control">
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.Phone"></label>
+                    <input asp-for="@Model.Phone" class="form-control" placeholder="+905350000000">
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.Email"></label>
+                    <input asp-for="@Model.Email" class="form-control">
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+
+            <h4 class="mb-3 mt-4">Payment</h4>
+            <hr />
+            @if (ViewBag.IsSandbox == true)
+            {
+                <div class="alert alert-info">
+                    Test mode: no real money is charged. Use the test card <strong>5528 7900 0000 0008</strong>, any future expiry date and CVC <strong>123</strong>.
+                </div>
+            }
+            <div class="mb-3">
+                <label asp-for="@Model.CardHolderName"></label>
+                <input asp-for="@Model.CardHolderName" class="form-control" autocomplete="cc-name">
+                <span asp-validation-for="CardHolderName" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="@Model.CardNumber"></label>
+                <input asp-for="@Model.CardNumber" class="form-control" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+                <span asp-validation-for="CardNumber" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label asp-for="@Model.ExpirationMonth"></label>
+                    <input asp-for="@Model.ExpirationMonth" class="form-control" inputmode="numeric" autocomplete="cc-exp-month" placeholder="MM">
+                    <span asp-validation-for="ExpirationMonth" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.ExpirationYear"></label>
+                    <input asp-for="@Model.ExpirationYear" class="form-control" inputmode="numeric" autocomplete="cc-exp-year" placeholder="YYYY">
+                    <span asp-validation-for="ExpirationYear" class="text-danger"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="@Model.Cvc"></label>
+                    <input asp-for="@Model.Cvc" class="form-control" inputmode="numeric" autocomplete="cc-csc">
+                    <span asp-validation-for="Cvc" class="text-danger"></span>
+                </div>
+            </div>
+            <hr class="mb-3">
+            <button type="submit" class="btn btn-primary btn-lg btn-block">Pay @Model.CartModel.TotalPrice().ToString("c")</button>
+        </form>
+    </div>
+    <div class="col-md-4">
+        <h4 class="mb-3">
+            <span>Summary Information</span>
+        </h4>
+        <hr />
+        <ul class="list-group mb-3">
+
+            @foreach (var item in Model.CartModel.CartItems)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <div>
+                        <h6>@item.Name</h6>
+                        <small class="text-muted">Quantity: @item.Quantity</small>
+                    </div>
+                    <span class="text-muted">@((item.Price * item.Quantity).ToString("c"))</span>
+                </li>
+            }
+
+            <li class="list-group-item d-flex justify-content-between">
+                <span>Total</span>
+                <strong>@Model.CartModel.TotalPrice().ToString("c")</strong>
+            </li>
+        </ul>
+
+    </div>
+</div>
+
+@await Html.PartialAsync("_JValidation")

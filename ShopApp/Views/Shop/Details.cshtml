@@ -1,0 +1,40 @@
+﻿@model ProductDetailModel
+
+<div class="card mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <img src="~/img/@Model.Product.ImageUrl" class="img-fluid">
+        </div>
+        <div class="col-md-9">
+            <h1 class="mb-3">@Model.Product.Name</h1> <hr>
+
+            @foreach (var item in Model.Categories)
+            {
+                <a asp-controller="shop" asp-action="list" asp-route-category="@item.Url" class="btn btn-link p-0 mb-3">@item.Name</a>
+            }
+
+            <div class="mb-3">
+                <h3 class="text-secondary mb-3">
+                    <i class="fa-solid fa-dollar-sign">@Model.Product.Price</i>
+                </h3>
+            </div>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <form asp-controller="Cart" asp-action="AddToCart" method="post" class="merged-input-button">
+                    <input type="hidden" name="productId" value="@Model.Product.ProductId">
+                    <input type="number" name="quantity" value="1" min="1" class="form-control">
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-cart-plus me-1"></i>Add to Cart</button>
+                </form>
+            }
+            else
+            {
+                <a href="/account/login" class="btn btn-primary"><i class="fa-solid fa-cart-plus me-1"></i>Add to Cart</a>
+            }
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 p-5">
+            <p class="p-3">@Html.Raw(Model.Product.Description)</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+﻿
+@model List<Category>
+@await Html.PartialAsync("ActiveCategory")
+
+<div class="list-group">
+    <a href="/products" class="list-group-item list-group-item-action category-link" id="all">All Categories</a>
+
+    @foreach (var item in Model)
+    {
+        <a href="/products/@item.Url"
+           class="list-group-item list-group-item-action category-link" id="@item.Url">
+            @item.Name
+        </a>
+    }
+</div>

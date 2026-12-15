@@ -1,0 +1,3 @@
+# Third-party front-end libraries: exclude from GitHub language statistics
+ShopApp/wwwroot/lib/** linguist-vendored
+ShopApp/wwwroot/ckeditor5/** linguist-vendored

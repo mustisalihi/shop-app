@@ -1,0 +1,26 @@
+﻿@model Product
+
+<div class="card">
+    <img class="card-img-top" src="~/img/@Model.ImageUrl" alt="">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <small class="text-muted">
+            <i class="fa-solid fa-dollar-sign">@Model.Price</i>
+        </small>
+        <div class="card-footer text-center">
+            <a asp-controller="shop" asp-action="details" asp-route-url="@Model.Url" class="btn btn-outline-primary btn-sm">Review</a>
+            @if (User.Identity.IsAuthenticated)
+            {
+                <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                    <input type="hidden" name="productId" value="@Model.ProductId">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-cart-plus me-1"></i>Add to Cart</button>
+                </form>
+            }
+            else
+            {
+                <a href="/account/login" class="btn btn-primary btn-sm"><i class="fa-solid fa-cart-plus me-1"></i>Add to Cart</a>
+            }
+        </div>
+    </div>
+</div>

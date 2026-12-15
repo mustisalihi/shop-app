@@ -1,0 +1,21 @@
+﻿<script>
+    $(document).ready(function () {
+        // Get the current URL
+        var url = window.location.href;
+
+        // Remove the "active" class from all category links
+        $('.category-link').removeClass('active');
+
+        // If the URL has a category, add the "active" class to the corresponding category link
+        $('.category-link').each(function () {
+            if (url.includes(this.id)) {
+                $(this).addClass('active');
+            }
+        });
+
+        // If no category link is active, add the "active" class to the "All Categories" link
+        if ($('.category-link.active').length === 0) {
+            $('#all').addClass('active');
+        }
+    });
+</script>

@@ -1,0 +1,18 @@
+# build output
+bin/
+obj/
+.vs/
+*.user
+
+# local settings and secrets (use appsettings.Example.json as a template)
+appsettings.json
+
+# local databases
+*.mdf
+*.ldf
+
+# editor and tooling
+.vscode/
+
+# personal notes
+Mig.txt

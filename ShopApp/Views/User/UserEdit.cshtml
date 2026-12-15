@@ -1,0 +1,68 @@
+﻿@model UserDetailModel
+
+@await Html.PartialAsync("_JValidation")
+
+<div class="pt-3"></div>
+
+<form asp-controller="User" asp-action="UserEdit" method="post">
+    <div class="row">
+        <div class="col-md-12">
+            <div asp-validation-summary="All" class="text-danger"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <input type="hidden" name="UserId" value="@Model.UserId" />
+            <div class="form-group row">
+                <label asp-for="Firstname" class="col-md-2 col-form-label">First Name</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Firstname">
+                    <span asp-validation-for="Firstname" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Lastname" class="col-md-2 col-form-label">Last Name</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Lastname">
+                    <span asp-validation-for="Lastname" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Username" class="col-md-2 col-form-label">Username</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Username">
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Email" class="col-md-2 col-form-label">Email</label>
+                <div class="col-md-10">
+                    <textarea id="editor" class="form-control" asp-for="Email"></textarea>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <h2>Roles</h2>
+            <hr>
+            @foreach (var rolename in ViewBag.Roles)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="selectedRoles" value="@rolename" id="@rolename"
+                    @(Model.SelectedRoles.Any(i => i == rolename) ? "checked" : "")>
+                    <label class="form-check-label" for="@rolename">@rolename</label>
+                </div>
+            }
+            <hr />
+            <div class="form-check">
+                <input asp-for="EmailConfirmed" class="form-check-input" type="checkbox">
+                <label asp-for="EmailConfirmed" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+</form>

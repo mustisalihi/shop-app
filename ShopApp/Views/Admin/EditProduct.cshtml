@@ -1,0 +1,87 @@
+﻿@model ProductModel
+
+@await Html.PartialAsync("_JValidation")
+@await Html.PartialAsync("_Ckeditor5")
+
+<div class="pt-3"></div>
+
+<form asp-controller="admin" asp-action="EditProduct" method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-md-12">
+            <div asp-validation-summary="All" class="text-danger"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8">
+            <input type="hidden" name="ProductId" value="@Model.ProductId" />
+            <div class="form-group row">
+                <label asp-for="Name" class="col-md-2 col-form-label">Name</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Name">
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Url" class="col-md-2 col-form-label">Url</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Url">
+                    <span asp-validation-for="Url" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Price" class="col-md-2 col-form-label">Price</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Price">
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="Description" class="col-md-2 col-form-label">Description</label>
+                <div class="col-md-10">
+                    <textarea id="editor" class="form-control" asp-for="Description"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label asp-for="ImageUrl" class="col-md-2 col-form-label">ImageUrl</label>
+                <div class="col-md-10">
+                    @*hidden on purpose: if form validation fails, the image upload is shown again*@
+                    <input type="hidden" asp-for="ImageUrl">
+                    <img src="~/img/@Model.ImageUrl" width="80" />
+                    <input type="file" name="file" />
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <h2>Categories</h2>
+            <hr>
+            @for (int i = 0; i < Model.SelectedCategories.Count; i++)
+            {
+                <input type="hidden" name="SelectedCategories[@i].CategoryId" value="@Model.SelectedCategories[@i].CategoryId">
+                <input type="hidden" name="SelectedCategories[@i].Name" value="@Model.SelectedCategories[@i].Name">
+            }
+            @foreach (var item in (List<Category>)ViewBag.Categories)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="categoryIds" value="@item.CategoryId" id="category_@(item.CategoryId)"
+                        @(Model.SelectedCategories.Any(i => i.CategoryId == item.CategoryId) ? "checked" : "")>
+                    <label class="form-check-label" for="category_@(item.CategoryId)">@item.Name</label>
+                </div>
+            }
+            <hr />
+            <div class="form-check">
+                <input asp-for="IsApproved" class="form-check-input" type="checkbox">
+                <label asp-for="IsApproved" class="form-check-label"></label>
+            </div>
+            <div class="form-check">
+                <input asp-for="IsHome" class="form-check-input" type="checkbox">
+                <label asp-for="IsHome" class="form-check-label"></label>
+            </div>
+        </div>
+    </div>
+</form>

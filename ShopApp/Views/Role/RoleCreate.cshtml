@@ -1,0 +1,23 @@
+﻿@model RoleModel
+@await Html.PartialAsync("_JValidation")
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="pt-3"></div>
+        <form asp-controller="Role" asp-action="RoleCreate" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group row">
+                <label asp-for="Name" class="col-md-2 col-form-label">Name</label>
+                <div class="col-md-10">
+                    <input class="form-control" asp-for="Name">
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-10 offset-md-2">
+                    <button type="submit" class="btn btn-primary">Create Role</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+﻿@model AlertMessage
+
+<div class="row mt-3">
+    <div class="col-md-12">
+        <div class="alert alert-@Model.AlertType">
+            <h3 class="alert-title">@Model.Title</h3>
+            <p>@Html.Raw(Model.Message)</p>
+        </div>
+    </div>
+</div>

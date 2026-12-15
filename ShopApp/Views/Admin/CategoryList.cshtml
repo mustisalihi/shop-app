@@ -1,0 +1,43 @@
+@model CategoryListViewModel
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="pt-3"></div>
+        <a class="btn btn-primary btn-sm" href="/admin/categories/create">Add Category</a>
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <td style="width: 20px;">Id</td>
+                    <td >Name</td>
+                    <td style="width: 140px;">Operations</td>
+                </tr>
+            </thead>
+            <tbody>
+                @if(Model.Categories.Count>0)
+                {
+                    @foreach (var item in Model.Categories)
+                    {
+                        <tr>
+                            <td>@item.CategoryId</td>
+                            <td>@item.Name</td>
+                            <td>
+                                <a href="/admin/categories/edit/@item.CategoryId" class="btn btn-primary btn-sm mr-2">Edit</a>
+                                <form action="/admin/deletecategory" method="post" style="display: inline">
+                                    <input type="hidden" name="CategoryId" value="@item.CategoryId" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <h3>No Categories</h3>
+                    </div>
+                }
+             
+            </tbody>
+        </table>
+    </div>
+</div>
